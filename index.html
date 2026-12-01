@@ -954,6 +954,22 @@ html.hc .q,html.hc .caso,html.hc .kf,html.hc .prod,html.hc .prod-note,html.hc .p
 @media(max-width:560px){.identity-lines{grid-template-columns:1fr}.about-tool{padding:20px;border-radius:20px}.cat-visual{padding:16px}.identity-board{padding:18px}}
 
 </style>
+
+<style id="cep-v3-architecture">
+.area-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:30px 0 42px}
+.area-card{display:flex;flex-direction:column;min-height:230px;padding:25px;border:1px solid var(--border,#e5e0ea);border-radius:22px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 9px 24px rgba(41,33,56,.05)}
+.area-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(41,33,56,.09)}
+.area-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#f4effb;color:#6e46b4;margin-bottom:20px}
+.area-card h2{font-size:1.25rem;margin:0 0 9px}.area-card p{font-size:.95rem;line-height:1.5;color:#625a72;flex:1}.area-card .go{font-weight:700;color:#4d327f;margin-top:15px}
+.starter-route{display:grid;grid-template-columns:.9fr 1.5fr;gap:24px;padding:26px 28px;border:1px solid #e5e0ea;background:#faf8fc;border-radius:24px;margin:30px 0}
+.starter-route h2{margin:.2rem 0 .5rem}.starter-route p{color:#625a72}
+.starter-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.starter-steps a{padding:12px 13px;background:#fff;border:1px solid #e5e0ea;border-radius:12px;text-decoration:none;color:#292138;font-weight:650;font-size:.9rem}
+.area-group{margin:38px 0 54px}.area-group .sec-h{margin-bottom:16px}.area-group .catalog-grid{grid-template-columns:repeat(3,1fr)}
+.strategy-card h3{font-size:1.12rem;margin:8px 0}
+@media(max-width:1100px){.area-grid{grid-template-columns:repeat(2,1fr)}.area-group .catalog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.area-grid,.area-group .catalog-grid,.starter-route{grid-template-columns:1fr}.starter-steps{grid-template-columns:1fr 1fr}.area-card{min-height:auto}}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#app">Saltar al contenido principal</a>
@@ -5851,7 +5867,631 @@ function renderStrategy(id){
     +'<div class="strategy-end"><a class="btn btn-line" href="#/dimension/'+dim+'">'+ico('arrow-l')+' Volver al catálogo</a><a class="btn btn-ghost" href="#/">Inicio</a></div></div>';
   mountExercises($('#exwrap',app),t.practica.exercises,t); mountAplica(t); mountComprueba(t); mountComprende(t); mountSupports(t);
   $$('.dl-btn',app).forEach(b=>b.addEventListener('click',()=>downloadWork(t)));
-  const tpl=$('.docx-template',app); if(tpl) tpl.addEventListener('click',()=>downloadTemplateDocx(t));
+  const tpl=$('.docx-template',app); if(tpl) tpl.ad
+Object.assign(TOOLS, {
+
+  "planificar-texto":{
+    id:"planificar-texto", dims:["escritura"], title:"Planificar un texto antes de escribir",
+    tagline:"Pasar de la consigna a un esquema de ideas, fuentes y funciones antes de redactar.",
+    reconoce:{situation:"Debes escribir una reflexión crítica de 3 páginas con dos fuentes del curso. Tienes la consigna, las lecturas y varias ideas, pero no sabes qué va primero ni qué información pertenece a cada parte.", signs:["¿Qué debe demostrar tu texto?","¿Qué idea cumplirá cada párrafo o apartado?","¿Qué fuente usarás en cada parte y para qué?"], promise:"Pasar de la consigna a un esquema de ideas, fuentes y funciones antes de redactar."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Consigna: “Analice una situación de participación infantil y discútala utilizando dos fuentes del curso”. Notas: registro de cierre, Lundy (2007), idea sobre decisiones adultas, posible ajuste pedagógico.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Plan: Introducción breve con situación y propósito; párrafo 1 describe evidencia necesaria; párrafo 2 interpreta con Lundy; párrafo 3 incorpora segunda fuente para matizar; cierre propone qué revisar en la práctica.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Pasar de la consigna a un esquema de ideas, fuentes y funciones antes de redactar."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué debe demostrar tu texto?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué idea cumplirá cada párrafo o apartado?",ph:"…"},
+      {label:"¿Qué fuente usarás en cada parte y para qué?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "construir-parrafo":{
+    id:"construir-parrafo", dims:["escritura"], title:"Construir un párrafo académico",
+    tagline:"Construir párrafos en los que una idea se desarrolla con información, fuentes y explicación propia.",
+    reconoce:{situation:"En un informe de lectura te comentan: “las ideas están, pero los párrafos quedan como citas pegadas”. Necesitas desarrollar una idea y usar una fuente sin perder el hilo.", signs:["¿Qué idea desarrolla el párrafo?","¿Qué aporta la fuente a esa idea?","¿Qué oración vuelve desde la fuente al argumento de la estudiante?"], promise:"Construir párrafos en los que una idea se desarrolla con información, fuentes y explicación propia."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Idea: participar no es solo opinar. Fuente: Lundy (2007).",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"“La participación infantil no se limita a que niñas y niños puedan expresar lo que piensan. Lundy (2007) señala que también deben existir una audiencia y posibilidades de influencia. Esto implica que, al analizar una experiencia, no basta con registrar que la educadora preguntó la opinión del grupo: también es necesario observar qué ocurrió después con esas intervenciones.”",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Construir párrafos en los que una idea se desarrolla con información, fuentes y explicación propia."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué idea desarrolla el párrafo?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué aporta la fuente a esa idea?",ph:"…"},
+      {label:"¿Qué oración vuelve desde la fuente al argumento de la estudiante?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "escribir-oraciones-claras":{
+    id:"escribir-oraciones-claras", dims:["escritura"], title:"Escribir oraciones claras",
+    tagline:"Organizar la información dentro de la oración para que la relación entre ideas sea comprensible.",
+    reconoce:{situation:"En una reflexión crítica, una oración ocupa seis líneas, contiene varias ideas y al final no queda claro qué afirmas. Necesitas decidir qué información debe ir junta y qué conviene separar.", signs:["¿Cuántas ideas principales contiene la oración original?","¿Qué relación existe entre ellas?","¿Dónde conviene cerrar una oración y comenzar otra?"], promise:"Organizar la información dentro de la oración para que la relación entre ideas sea comprensible."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Versión inicial: “La educadora realizó preguntas abiertas que permitieron la participación de los niños lo que fue importante porque ellos pudieron responder y además relacionarlo con sus experiencias lo cual muestra que la lectura fue significativa y que se promovió el lenguaje”.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Versión revisada: “La educadora formuló preguntas abiertas durante la lectura. Estas preguntas permitieron que varias niñas y niños relacionaran el cuento con experiencias propias. En este fragmento, la conversación amplió las oportunidades de producción oral del grupo.”",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Organizar la información dentro de la oración para que la relación entre ideas sea comprensible."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Cuántas ideas principales contiene la oración original?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué relación existe entre ellas?",ph:"…"},
+      {label:"¿Dónde conviene cerrar una oración y comenzar otra?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "coherencia-texto":{
+    id:"coherencia-texto", dims:["escritura"], title:"Mantener la coherencia del texto",
+    tagline:"Revisar si cada parte contribuye al propósito general y si las ideas avanzan en un orden comprensible.",
+    reconoce:{situation:"Tu ensayo tiene buenos párrafos por separado, pero al leerlo completo parece cambiar de tema. Algunas ideas se repiten y otras aparecen sin preparación.", signs:["¿Qué párrafo no ayuda a responder la consigna?","¿Qué ideas se repiten en lugares distintos?","¿Qué orden permite que una idea prepare la siguiente?"], promise:"Revisar si cada parte contribuye al propósito general y si las ideas avanzan en un orden comprensible."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Propósito: discutir el papel adulto en el juego. Párrafos actuales: definición de juego guiado / historia del jardín / autonomía / preguntas de la educadora / definición de juego libre.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Revisión: se retira la historia del jardín porque no aporta al propósito; se agrupan las definiciones; luego se organiza el desarrollo por dos criterios: autonomía infantil y tipo de intervención adulta.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Revisar si cada parte contribuye al propósito general y si las ideas avanzan en un orden comprensible."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué párrafo no ayuda a responder la consigna?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué ideas se repiten en lugares distintos?",ph:"…"},
+      {label:"¿Qué orden permite que una idea prepare la siguiente?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "conectar-ideas":{
+    id:"conectar-ideas", dims:["escritura"], title:"Conectar ideas según la relación que quieres expresar",
+    tagline:"Elegir recursos de conexión a partir de relaciones de significado: adición, contraste, causa, consecuencia, explicación, ejemplificación o secuencia.",
+    reconoce:{situation:"En un informe usas “además”, “por otra parte” y “sin embargo” casi como sinónimos. Necesitas elegir conectores según la relación real entre las ideas.", signs:["¿Qué relación quieres expresar entre las dos ideas?","¿El conector elegido representa esa relación?","¿La conexión se entiende incluso si eliminas el conector?"], promise:"Elegir recursos de conexión a partir de relaciones de significado: adición, contraste, causa, consecuencia, explicación, ejemplificación o secuencia."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Idea 1: el juego guiado mantiene grados de decisión infantil. Idea 2: existe una intención pedagógica adulta.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Si se suman características: “Además…”. Si se responde a una aparente contradicción: “Sin embargo…”. Si la segunda precisa la primera: “Es decir…”. El conector depende de lo que quieres decir, no de variar palabras.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Elegir recursos de conexión a partir de relaciones de significado: adición, contraste, causa, consecuencia, explicación, ejemplificación o secuencia."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué relación quieres expresar entre las dos ideas?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿El conector elegido representa esa relación?",ph:"…"},
+      {label:"¿La conexión se entiende incluso si eliminas el conector?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "parafrasear-fuentes":{
+    id:"parafrasear-fuentes", dims:["escritura"], title:"Parafrasear una fuente sin copiarla",
+    tagline:"Comprender una idea, reformularla desde el propósito del propio texto y citar la fuente según APA 7.",
+    reconoce:{situation:"Debes usar un artículo en una monografía. Cambias algunas palabras por sinónimos, pero la oración conserva casi la misma estructura del original.", signs:["¿Qué idea necesitas de la fuente para tu texto?","¿Puedes explicarla sin mirar la redacción original?","¿La paráfrasis conserva el sentido y reconoce la fuente?"], promise:"Comprender una idea, reformularla desde el propósito del propio texto y citar la fuente según APA 7."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Fuente: Lundy (2007) propone que el derecho a ser escuchado incluye espacio, voz, audiencia e influencia. Paráfrasis cercana: “El derecho a ser escuchado considera espacio, voz, audiencia e influencia”.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Paráfrasis situada: “Para analizar la participación no basta con constatar que niñas y niños expresan opiniones; también es necesario considerar si esas opiniones son escuchadas y pueden incidir en las decisiones (Lundy, 2007).”",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Comprender una idea, reformularla desde el propósito del propio texto y citar la fuente según APA 7."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué idea necesitas de la fuente para tu texto?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Puedes explicarla sin mirar la redacción original?",ph:"…"},
+      {label:"¿La paráfrasis conserva el sentido y reconoce la fuente?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "voces-fuentes":{
+    id:"voces-fuentes", dims:["escritura"], title:"Distinguir tu voz de la voz de las fuentes",
+    tagline:"Hacer visible cuándo se presenta una idea de una fuente, cuándo se la relaciona con otra y cuándo aparece la interpretación propia.",
+    reconoce:{situation:"En un ensayo, varios párrafos comienzan con autores y terminan con citas. Tu profesora comenta que no logra reconocer qué sostienes tú.", signs:["¿Qué parte del párrafo pertenece a las fuentes?","¿Dónde aparece una relación construida por la estudiante?","¿Qué conclusión propia se puede sostener después de comparar?"], promise:"Hacer visible cuándo se presenta una idea de una fuente, cuándo se la relaciona con otra y cuándo aparece la interpretación propia."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"“Weisberg et al. (2016) definen el juego guiado… Pyle et al. (2017) señalan…”.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"“Ambos trabajos cuestionan una oposición simple entre juego y aprendizaje. Weisberg et al. (2016) precisan condiciones del juego guiado, mientras Pyle et al. (2017) muestran la diversidad de enfoques observados en investigación. Esta diferencia permite sostener que la intervención adulta debe analizarse según su función y no solo por su presencia.”",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Hacer visible cuándo se presenta una idea de una fuente, cuándo se la relaciona con otra y cuándo aparece la interpretación propia."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué parte del párrafo pertenece a las fuentes?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Dónde aparece una relación construida por la estudiante?",ph:"…"},
+      {label:"¿Qué conclusión propia se puede sostener después de comparar?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "escribir-introduccion":{
+    id:"escribir-introduccion", dims:["escritura"], title:"Construir una introducción",
+    tagline:"Presentar el problema, delimitar el propósito y anticipar el recorrido que necesita ese género concreto.",
+    reconoce:{situation:"Debes entregar un informe de lectura comparado. Tu introducción comienza con definiciones generales sobre la educación desde la antigüedad y ocupa casi una página.", signs:["¿Qué necesita saber quien lee antes del desarrollo?","¿Cuál es el propósito específico del texto?","¿Qué información general puedes eliminar porque no ayuda a ese propósito?"], promise:"Presentar el problema, delimitar el propósito y anticipar el recorrido que necesita ese género concreto."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Tema del informe: dos artículos sobre juego y participación adulta.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Introducción posible: “Este informe compara las propuestas de Weisberg et al. (2016) y Pyle et al. (2017) sobre el papel de la persona adulta en experiencias de juego. La comparación se organiza en dos aspectos: grados de autonomía infantil y formas de intervención adulta. A partir de ellos, se discuten coincidencias y diferencias relevantes para la práctica pedagógica.”",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Presentar el problema, delimitar el propósito y anticipar el recorrido que necesita ese género concreto."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué necesita saber quien lee antes del desarrollo?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Cuál es el propósito específico del texto?",ph:"…"},
+      {label:"¿Qué información general puedes eliminar porque no ayuda a ese propósito?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "escribir-cierre":{
+    id:"escribir-cierre", dims:["escritura"], title:"Construir un cierre",
+    tagline:"Cerrar recuperando lo que el texto permitió sostener y respondiendo al propósito sin abrir un argumento nuevo.",
+    reconoce:{situation:"Al terminar una reflexión crítica repites casi palabra por palabra la introducción y agregas una idea nueva que no desarrollaste antes.", signs:["¿Qué respuesta entrega el texto a su propósito?","¿Qué hallazgo o idea conviene recuperar?","¿Estás introduciendo información que no apareció en el desarrollo?"], promise:"Cerrar recuperando lo que el texto permitió sostener y respondiendo al propósito sin abrir un argumento nuevo."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Propósito: analizar una situación de participación infantil con Lundy (2007).",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Cierre: “El análisis muestra que la posibilidad de expresar una preferencia estuvo presente, pero su incidencia en la decisión fue limitada en la escena observada. Esto permite distinguir entre ofrecer voz y generar condiciones de influencia. Para futuras observaciones será necesario registrar cómo se incorporan las propuestas infantiles en otros momentos de la jornada.”",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Cerrar recuperando lo que el texto permitió sostener y respondiendo al propósito sin abrir un argumento nuevo."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué respuesta entrega el texto a su propósito?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué hallazgo o idea conviene recuperar?",ph:"…"},
+      {label:"¿Estás introduciendo información que no apareció en el desarrollo?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "puntuacion-ideas":{
+    id:"puntuacion-ideas", dims:["escritura"], title:"Usar la puntuación para organizar ideas",
+    tagline:"Usar la puntuación para hacer visibles unidades de sentido y relaciones sintácticas, no como una lista de reglas aisladas.",
+    reconoce:{situation:"Tu borrador tiene oraciones muy largas separadas casi siempre por comas. Necesitas usar punto, coma y dos puntos para mostrar cómo se organiza la información.", signs:["¿Qué ideas pueden funcionar como oraciones completas?","¿Qué información constituye una enumeración o explicación?","¿La puntuación ayuda a reconocer la jerarquía de las ideas?"], promise:"Usar la puntuación para hacer visibles unidades de sentido y relaciones sintácticas, no como una lista de reglas aisladas."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"“La educadora pregunta qué ocurrió los niños responden varias cosas, algunas se relacionan con el cuento, otras con experiencias propias, luego continúa la lectura”.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"“La educadora pregunta qué ocurrió. Los niños ofrecen respuestas de dos tipos: algunas se relacionan con el cuento; otras, con experiencias propias. Luego continúa la lectura.”",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Usar la puntuación para hacer visibles unidades de sentido y relaciones sintácticas, no como una lista de reglas aisladas."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué ideas pueden funcionar como oraciones completas?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué información constituye una enumeración o explicación?",ph:"…"},
+      {label:"¿La puntuación ayuda a reconocer la jerarquía de las ideas?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["organizar-texto", "revisar-texto"]}
+  },
+
+  "estructura-texto-academico":{
+    id:"estructura-texto-academico", dims:["lectura"], title:"Reconocer cómo está organizado un texto académico",
+    tagline:"Usar la organización visible de un texto para anticipar dónde encontrar problema, antecedentes, método, resultados o discusión.",
+    reconoce:{situation:"Te asignan un artículo de 25 páginas y comienzas por la primera línea. No sabes qué función cumplen el resumen, la introducción, los subtítulos o la discusión.", signs:["¿Qué tipo de texto tienes delante?","¿Qué sección probablemente responde a tu propósito de lectura?","¿Qué partes puedes revisar de forma exploratoria antes de leer en detalle?"], promise:"Usar la organización visible de un texto para anticipar dónde encontrar problema, antecedentes, método, resultados o discusión."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Artículo de investigación: título, resumen, introducción, método, resultados, discusión y referencias.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Antes de leer completo, la estudiante revisa resumen e introducción para identificar el problema; observa subtítulos y método para saber qué tipo de estudio es; luego va a resultados y discusión porque la consigna pide explicar los hallazgos.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Usar la organización visible de un texto para anticipar dónde encontrar problema, antecedentes, método, resultados o discusión."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué tipo de texto tienes delante?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué sección probablemente responde a tu propósito de lectura?",ph:"…"},
+      {label:"¿Qué partes puedes revisar de forma exploratoria antes de leer en detalle?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "tema-idea-central":{
+    id:"tema-idea-central", dims:["lectura"], title:"Distinguir tema e idea central",
+    tagline:"Diferenciar el asunto general de la afirmación o respuesta principal que construye el texto.",
+    reconoce:{situation:"Después de leer un artículo dices que trata “sobre participación infantil”, pero la tarea pide explicar qué sostiene el texto respecto de la participación.", signs:["¿De qué asunto general habla el texto?","¿Qué sostiene el autor sobre ese asunto?","¿Qué partes del texto te permiten comprobar esa formulación?"], promise:"Diferenciar el asunto general de la afirmación o respuesta principal que construye el texto."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Tema: participación infantil. Idea central de un artículo: escuchar la voz de niñas y niños no es suficiente si no existen condiciones para que sea atendida y tenga influencia.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"El tema se expresa como un campo o asunto; la idea central necesita una afirmación que pueda discutirse y desarrollarse.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Diferenciar el asunto general de la afirmación o respuesta principal que construye el texto."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿De qué asunto general habla el texto?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué sostiene el autor sobre ese asunto?",ph:"…"},
+      {label:"¿Qué partes del texto te permiten comprobar esa formulación?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "idea-principal-parrafo":{
+    id:"idea-principal-parrafo", dims:["lectura"], title:"Encontrar la idea principal de un párrafo",
+    tagline:"Reconocer qué idea organiza un párrafo y qué función cumplen las demás oraciones respecto de ella.",
+    reconoce:{situation:"Subrayas casi todas las oraciones de un artículo porque no sabes cuál contiene lo importante y cuáles explican, ejemplifican o precisan.", signs:["¿Qué oración o idea permite resumir el párrafo?","¿Qué oraciones definen, ejemplifican o justifican?","¿Qué información podrías retirar sin perder la idea principal?"], promise:"Reconocer qué idea organiza un párrafo y qué función cumplen las demás oraciones respecto de ella."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Párrafo: presenta una afirmación sobre juego guiado, luego define dos características y finalmente entrega un ejemplo.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"La idea principal no es necesariamente la primera oración: se formula preguntando qué afirmación permite explicar por qué las otras oraciones están ahí.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Reconocer qué idea organiza un párrafo y qué función cumplen las demás oraciones respecto de ella."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué oración o idea permite resumir el párrafo?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué oraciones definen, ejemplifican o justifican?",ph:"…"},
+      {label:"¿Qué información podrías retirar sin perder la idea principal?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "funcion-parrafo":{
+    id:"funcion-parrafo", dims:["lectura"], title:"Reconocer qué función cumple un párrafo",
+    tagline:"Leer los párrafos según el trabajo que realizan dentro del texto: definir, presentar antecedentes, contrastar, explicar resultados, ejemplificar o concluir.",
+    reconoce:{situation:"Entiendes cada oración por separado, pero no sabes por qué el autor incluyó ese párrafo ni cómo se relaciona con lo anterior.", signs:["¿Qué hace este párrafo dentro del texto?","¿Cómo se relaciona con el párrafo anterior?","¿Qué necesitaría venir después para que el desarrollo avance?"], promise:"Leer los párrafos según el trabajo que realizan dentro del texto: definir, presentar antecedentes, contrastar, explicar resultados, ejemplificar o concluir."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Párrafo A define juego guiado. Párrafo B resume estudios previos. Párrafo C señala una limitación de esas investigaciones.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Al anotar la función al margen —“define”, “antecedentes”, “problema pendiente”— se hace visible el recorrido argumentativo del texto.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Leer los párrafos según el trabajo que realizan dentro del texto: definir, presentar antecedentes, contrastar, explicar resultados, ejemplificar o concluir."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué hace este párrafo dentro del texto?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Cómo se relaciona con el párrafo anterior?",ph:"…"},
+      {label:"¿Qué necesitaría venir después para que el desarrollo avance?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "relaciones-ideas":{
+    id:"relaciones-ideas", dims:["lectura"], title:"Reconocer relaciones entre ideas al leer",
+    tagline:"Identificar relaciones de significado entre ideas para seguir el desarrollo de un argumento.",
+    reconoce:{situation:"Lees dos oraciones que comprendes por separado, pero pierdes el hilo cuando el autor contrasta, explica una causa o introduce una consecuencia.", signs:["¿La segunda idea suma, contrasta, explica, causa o concluye?","¿Qué palabra o construcción ofrece una pista?","¿Cómo cambiaría el sentido si la relación fuera otra?"], promise:"Identificar relaciones de significado entre ideas para seguir el desarrollo de un argumento."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"“La intervención adulta puede orientar el juego. Sin embargo, un control excesivo puede reducir las decisiones infantiles.”",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"El conector señala contraste, pero la relación también puede reconstruirse: la segunda idea limita la primera. Reconocer esa relación permite comprender qué posición más precisa está construyendo el autor.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Identificar relaciones de significado entre ideas para seguir el desarrollo de un argumento."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿La segunda idea suma, contrasta, explica, causa o concluye?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué palabra o construcción ofrece una pista?",ph:"…"},
+      {label:"¿Cómo cambiaría el sentido si la relación fuera otra?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "vocabulario-academico":{
+    id:"vocabulario-academico", dims:["lectura"], title:"Resolver palabras desconocidas sin perder el hilo",
+    tagline:"Decidir qué términos necesitan resolverse inmediatamente, cuáles pueden inferirse y cuáles conviene registrar para revisar después.",
+    reconoce:{situation:"En la primera página de un artículo encuentras siete palabras que no manejas y detienes la lectura para buscar cada una. Al volver, perdiste el argumento.", signs:["¿La palabra impide entender la idea principal?","¿Qué pistas ofrece el contexto?","¿Necesitas verificarla ahora o puedes continuar y volver después?"], promise:"Decidir qué términos necesitan resolverse inmediatamente, cuáles pueden inferirse y cuáles conviene registrar para revisar después."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Frase: “La participación no debe entenderse como un fenómeno meramente consultivo”. La estudiante no conoce “consultivo”, pero el párrafo contrasta consulta con influencia en decisiones.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Primero formula una hipótesis contextual: “consultivo” parece referirse a ser preguntado sin decidir. Luego verifica el término porque es central para la idea del párrafo. Otras palabras no centrales quedan marcadas para después.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Decidir qué términos necesitan resolverse inmediatamente, cuáles pueden inferirse y cuáles conviene registrar para revisar después."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿La palabra impide entender la idea principal?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué pistas ofrece el contexto?",ph:"…"},
+      {label:"¿Necesitas verificarla ahora o puedes continuar y volver después?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "problema-pregunta-texto":{
+    id:"problema-pregunta-texto", dims:["lectura"], title:"Identificar el problema o pregunta de un texto",
+    tagline:"Reconstruir la pregunta o problema que organiza un texto para comprender mejor sus decisiones y su conclusión.",
+    reconoce:{situation:"Puedes resumir varias secciones de un artículo, pero no logras explicar qué problema intenta resolver ni por qué fue escrito.", signs:["¿Qué dificultad, vacío o discusión presenta la introducción?","¿Qué pregunta podría explicar la organización del texto?","¿La conclusión responde esa pregunta?"], promise:"Reconstruir la pregunta o problema que organiza un texto para comprender mejor sus decisiones y su conclusión."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"En Lundy (2007), el problema no es simplemente definir participación: el artículo responde a una dificultad específica de interpretar el derecho de niñas y niños a ser escuchados.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"La estudiante formula una pregunta de lectura: “¿Qué condiciones hacen falta para que la voz infantil sea realmente considerada?”. Luego relee las secciones buscando cómo el artículo responde esa pregunta.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Reconstruir la pregunta o problema que organiza un texto para comprender mejor sus decisiones y su conclusión."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué dificultad, vacío o discusión presenta la introducción?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué pregunta podría explicar la organización del texto?",ph:"…"},
+      {label:"¿La conclusión responde esa pregunta?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "argumento-evidencia":{
+    id:"argumento-evidencia", dims:["lectura"], title:"Distinguir afirmaciones y evidencias en un texto",
+    tagline:"Reconocer qué afirma el texto y qué información funciona como respaldo de esa afirmación.",
+    reconoce:{situation:"En un artículo confundes lo que los autores sostienen con los datos, ejemplos o estudios que utilizan para sostenerlo.", signs:["¿Qué está sosteniendo el autor?","¿Qué datos, ejemplos o fuentes usa para respaldarlo?","¿La evidencia permite sostener exactamente esa afirmación o una más limitada?"], promise:"Reconocer qué afirma el texto y qué información funciona como respaldo de esa afirmación."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Afirmación: una práctica de lectura interactiva puede ampliar oportunidades de lenguaje. Evidencia: resultados de una intervención, ejemplos de interacciones y comparación entre grupos.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"La estudiante marca con dos códigos distintos: “A” para afirmaciones del autor y “E” para datos o referencias usadas como evidencia. Después pregunta si cada afirmación importante tiene algún sustento visible.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Reconocer qué afirma el texto y qué información funciona como respaldo de esa afirmación."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué está sosteniendo el autor?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué datos, ejemplos o fuentes usa para respaldarlo?",ph:"…"},
+      {label:"¿La evidencia permite sostener exactamente esa afirmación o una más limitada?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "comparar-dos-textos":{
+    id:"comparar-dos-textos", dims:["lectura"], title:"Comparar dos textos académicos",
+    tagline:"Comparar fuentes a partir de una pregunta o criterio común en lugar de resumirlas por separado.",
+    reconoce:{situation:"Debes hacer un informe de lectura comparado. Lees un texto completo, luego el otro, y terminas con dos resúmenes separados.", signs:["¿Qué pregunta común permite comparar ambos textos?","¿Qué criterio usarás para mirar los dos?","¿Qué coincidencia o diferencia aparece solo cuando los pones lado a lado?"], promise:"Comparar fuentes a partir de una pregunta o criterio común en lugar de resumirlas por separado."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Textos: Weisberg et al. (2016) y Pyle et al. (2017). Criterio: papel de la persona adulta en el juego.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"La estudiante crea dos columnas y tres filas: cómo definen el juego, qué función asignan a la persona adulta y qué límites reconocen. Luego escribe semejanzas y diferencias por criterio.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Comparar fuentes a partir de una pregunta o criterio común en lugar de resumirlas por separado."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué pregunta común permite comparar ambos textos?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué criterio usarás para mirar los dos?",ph:"…"},
+      {label:"¿Qué coincidencia o diferencia aparece solo cuando los pones lado a lado?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  },
+
+  "matriz-lectura":{
+    id:"matriz-lectura", dims:["lectura"], title:"Construir una matriz de lectura para varias fuentes",
+    tagline:"Organizar varias lecturas por preguntas o categorías comunes para preparar una escritura que relacione fuentes.",
+    reconoce:{situation:"Tienes cinco artículos para una monografía. Tus notas están separadas por autor y no logras ver qué fuentes sirven para cada apartado del trabajo.", signs:["¿Qué categorías necesitas según tu consigna?","¿Qué información registrarás de todas las fuentes?","¿Qué relación entre textos se vuelve visible en la matriz?"], promise:"Organizar varias lecturas por preguntas o categorías comunes para preparar una escritura que relacione fuentes."},
+    comprende:{intro:"La estrategia se trabaja a partir de una tarea académica concreta.",
+      structure:[{k:"Consigna o propósito",d:"Primero identifica qué necesitas hacer y para quién."},
+                 {k:"Decisión",d:"Trabaja una decisión específica de lectura o escritura."},
+                 {k:"Comprobación",d:"Vuelve a la tarea para verificar si esa decisión realmente ayuda a resolverla."}],
+      points:["No hay una fórmula única: el género, la asignatura y las fuentes modifican lo que cuenta como una respuesta adecuada."]},
+    observa:{intro:"Mira un ejemplo situado:",bad:{text:"Columnas: fuente / problema / concepto principal / hallazgo / aporte a mi trabajo. Filas: cada artículo.",notes:["Este es el punto de partida que necesita ser trabajado."]},
+      good:{text:"Después de completar la matriz, la estudiante reorganiza la información por categorías del trabajo, no por orden de lectura. Dos artículos quedan juntos porque responden a la misma pregunta, aunque fueron leídos en semanas distintas.",notes:["La versión revisada responde de manera más precisa a la tarea y hace visibles sus decisiones."]},
+      takeaway:"Organizar varias lecturas por preguntas o categorías comunes para preparar una escritura que relacione fuentes."},
+    practica:{intro:"Prueba el criterio con una situación breve.",exercises:[{type:"choice",prompt:"¿Qué categorías necesitas según tu consigna?",
+      options:["Responder sin volver a la consigna ni al texto.","Tomar la decisión usando información concreta de la tarea y comprobarla.","Aplicar una regla fija aunque el género sea distinto.","Agregar más información aunque no cumpla ninguna función."],
+      correct:1,yes:"Sí. La decisión debe poder justificarse desde la tarea y el material disponible.",no:"Revisa la consigna y el propósito: la estrategia no funciona como una receta aislada."}]},
+    aplica:{intro:"Llévalo a una tarea real.",fields:[
+      {label:"¿Qué tarea, lectura o texto estás trabajando?",ph:"Copia la consigna o describe la tarea…"},
+      {label:"¿Qué información registrarás de todas las fuentes?",ph:"…"},
+      {label:"¿Qué relación entre textos se vuelve visible en la matriz?",ph:"…"}
+    ]},
+    comprueba:{items:["Mi decisión responde a una tarea concreta.","Puedo explicar por qué tomé esa decisión.","Distingo la información de las fuentes de mi propia elaboración.","Puedo señalar qué revisaría si la tarea o el género fueran distintos."],
+      success:"La estrategia está vinculada con una práctica académica concreta y puede revisarse con evidencia."},
+    conecta:{related:["consigna-academica", "texto-dificil"]}
+  }
+});
+
+
+const AREA_CONFIG = {
+ lectura:{title:"Leer y estudiar",lead:"Comprender textos académicos, estudiar y usar lecturas para resolver tareas universitarias.",
+ groups:[
+  {title:"Fundamentos de lectura académica",desc:"Para comenzar a orientarte dentro de textos universitarios.",ids:["estructura-texto-academico", "tema-idea-central", "idea-principal-parrafo", "funcion-parrafo", "relaciones-ideas", "vocabulario-academico"]},
+  {title:"Comprender textos académicos",desc:"Para reconstruir problemas, argumentos y evidencias.",ids:["texto-dificil", "problema-pregunta-texto", "argumento-evidencia"]},
+  {title:"Leer para una tarea",desc:"Para estudiar, comparar fuentes y preparar una escritura.",ids:["consigna-academica", "apuntes-estudiar", "comparar-dos-textos", "matriz-lectura", "evidencia-relevante"]}
+ ]},
+ escritura:{title:"Escribir trabajos académicos",lead:"Planificar, redactar, trabajar con fuentes y revisar géneros universitarios.",
+ groups:[
+  {title:"Fundamentos de escritura académica",desc:"Para resolver problemas de planificación, párrafo, oración y coherencia.",ids:["planificar-texto", "empezar-escribir", "construir-parrafo", "escribir-oraciones-claras", "conectar-ideas", "coherencia-texto", "puntuacion-ideas", "escribir-introduccion", "escribir-cierre"]},
+  {title:"Trabajar con fuentes",desc:"Para parafrasear, integrar, relacionar y citar fuentes académicas.",ids:["parafrasear-fuentes", "voces-fuentes", "citar-fuentes", "teoria-practica", "evidencia-relevante"]},
+  {title:"Organizar y desarrollar géneros",desc:"Para tomar decisiones según el tipo de trabajo que debes entregar.",ids:["organizar-texto", "descripcion-interpretacion", "describir-analizar", "informe-familia"]},
+  {title:"Revisar",desc:"Para volver sobre el borrador antes de entregar.",ids:["revisar-texto"]}
+ ]},
+ oralidad:{title:"Comunicación oral",lead:"Participar, escuchar, conducir experiencias y presentar ideas frente a otras personas.",
+ groups:[
+  {title:"Participar e interactuar",desc:"Preguntar, escuchar, recuperar y ampliar intervenciones.",ids:["preguntas-abren", "escuchar-ninos", "devolver-palabra", "menos-es-mas"]},
+  {title:"Conducir experiencias",desc:"Dar instrucciones, adaptar y cerrar experiencias.",ids:["instruccion-clara", "cerrar-experiencia", "adaptar-plan"]},
+  {title:"Conversar y presentar",desc:"Preparar conversaciones profesionales y presentaciones.",ids:["info-central", "organizar-secuencia", "explicar-sin-leer", "responder-preguntas", "preparar-conversacion", "situaciones-complejas", "acuerdos"]}
+ ]},
+ corporalidad:{title:"Comunicación corporal",lead:"Tomar decisiones sobre mirada, ubicación, cuerpo, espacio y apoyos según el propósito pedagógico o comunicativo.",
+ groups:[
+  {title:"Cuerpo, mirada y espacio",desc:"Observar y ajustar la propia disposición corporal en interacción.",ids:["mirada-cuerpo-espacio", "ubicacion-espacio", "voz-cuerpo-grupo", "apoyos-visuales"]}
+ ]},
+ investigacion:{title:"Observar, investigar y analizar",lead:"Registrar situaciones, formular preguntas, analizar información y comunicar resultados.",
+ groups:[
+  {title:"Observar y registrar",desc:"Preparar registros que produzcan información útil.",ids:["registro-observacion"]},
+  {title:"Analizar",desc:"Distinguir evidencia, interpretación y relaciones con conceptos.",ids:["descripcion-interpretacion", "teoria-practica", "describir-analizar", "organizar-analizar"]},
+  {title:"Investigar",desc:"Formular preguntas y organizar varias fuentes o registros.",ids:["pregunta-investigacion", "matriz-lectura", "comparar-dos-textos"]},
+  {title:"Comunicar resultados",desc:"Presentar hallazgos con evidencia y límites claros.",ids:["comunicar-resultados"]}
+ ]}
+};
+const AREA_ORDER=["lectura","escritura","oralidad","corporalidad","investigacion"];
+
+Object.assign(MATERIAL_FILES, {
+  "apuntes-estudiar": "34_Hacer_apuntes_que_sirvan_para_estudiar.docx",
+  "planificar-texto": "35_Planificar_un_texto_antes_de_escribir.docx",
+  "construir-parrafo": "36_Construir_un_prrafo_acadmico.docx",
+  "escribir-oraciones-claras": "37_Escribir_oraciones_claras.docx",
+  "coherencia-texto": "38_Mantener_la_coherencia_del_texto.docx",
+  "conectar-ideas": "39_Conectar_ideas_segn_la_relacin_que_quieres_expresar.docx",
+  "parafrasear-fuentes": "40_Parafrasear_una_fuente_sin_copiarla.docx",
+  "voces-fuentes": "41_Distinguir_tu_voz_de_la_voz_de_las_fuentes.docx",
+  "escribir-introduccion": "42_Construir_una_introduccin.docx",
+  "escribir-cierre": "43_Construir_un_cierre.docx",
+  "puntuacion-ideas": "44_Usar_la_puntuacin_para_organizar_ideas.docx",
+  "estructura-texto-academico": "45_Reconocer_cmo_est_organizado_un_texto_acadmico.docx",
+  "tema-idea-central": "46_Distinguir_tema_e_idea_central.docx",
+  "idea-principal-parrafo": "47_Encontrar_la_idea_principal_de_un_prrafo.docx",
+  "funcion-parrafo": "48_Reconocer_qu_funcin_cumple_un_prrafo.docx",
+  "relaciones-ideas": "49_Reconocer_relaciones_entre_ideas_al_leer.docx",
+  "vocabulario-academico": "50_Resolver_palabras_desconocidas_sin_perder_el_hilo.docx",
+  "problema-pregunta-texto": "51_Identificar_el_problema_o_pregunta_de_un_texto.docx",
+  "argumento-evidencia": "52_Distinguir_afirmaciones_y_evidencias_en_un_texto.docx",
+  "comparar-dos-textos": "53_Comparar_dos_textos_acadmicos.docx",
+  "matriz-lectura": "54_Construir_una_matriz_de_lectura_para_varias_fuentes.docx"
+});
+
+
+function areaIcon(a){
+  if(a==="lectura") return ico("book");
+  if(a==="escritura") return ico("pen");
+  if(a==="oralidad") return ico("chat");
+  if(a==="corporalidad") return ico("body");
+  return ico("beaker");
+}
+function strategyCardArea(t,a){
+  return '<a class="strategy-card area-'+a+'" href="#/estrategia/'+t.id+'">'
+    +'<span class="card-icon" aria-hidden="true">'+areaIcon(a)+'</span>'
+    +'<h3>'+t.title+'</h3><p>'+t.tagline+'</p>'
+    +(MATERIAL_FILES[t.id]?'<span class="material-badge">'+ico('pen')+' Material complementario</span>':'')
+    +'<span class="open">Abrir estrategia '+ico('arrow-r')+'</span></a>';
+}
+function render(){
+  const seg=parseHash(),a=seg[0],b=seg[1];
+  markNav(''); state.cur=null; document.title=BASE_TITLE;
+  if(!a) renderHome();
+  else if(a==='area'&&b&&AREA_CONFIG[b]) renderArea(b);
+  else if(a==='dimension'&&b){
+    const conv={lectura:'lectura',escritura:'escritura',oralidad:'oralidad',corporalidad:'corporalidad'};
+    if(conv[b]) renderArea(conv[b]); else notFound();
+  }
+  else if(a==='estrategia'&&b&&TOOLS[b]) renderStrategy(b);
+  else if(a==='buscar') renderCatalogSearch(b||'');
+  else if(a==='herramienta'&&b&&TOOLS[b]) renderStrategy(b);
+  else notFound();
+  window.scrollTo(0,0); focusH1();
+}
+function renderHome(){
+  document.title='Comunica Educación Parvularia';
+  app.innerHTML='<div class="cat-home">'
+   +'<section class="cat-hero"><div><p class="hero-eyebrow">Comunica Educación Parvularia</p>'
+   +'<h1>¿Qué necesitas hacer hoy?</h1>'
+   +'<p class="hero-sub">Busca una estrategia o entra por el tipo de tarea que necesitas resolver. Las estrategias están agrupadas para que no tengas que recorrer un catálogo completo.</p>'
+   +'<form class="cat-search" id="catSearch" role="search"><label class="sr" for="catQ">Buscar</label><input id="catQ" type="search" placeholder="Ej.: construir un párrafo, comparar textos, preparar una presentación…"><button class="btn btn-primary" type="submit">'+ico('search')+' Buscar</button></form></div>'
+   +'<div class="cat-visual" aria-hidden="true"><div class="identity-board"><div class="identity-head">'+identityMark()+'<div><strong>Comunica Educación Parvularia</strong><span>Apoyo para leer, escribir, comunicar y analizar en la formación universitaria</span></div></div>'
+   +'<p class="identity-note">Las estrategias parten de tareas reales de las asignaturas y de situaciones de práctica. Puedes entrar por un problema básico o por una tarea más compleja.</p></div></div></section>'
+   +'<section class="starter-route"><div><p class="eyebrow">Ruta sugerida</p><h2>¿Estás comenzando primer año?</h2><p>Si todavía no sabes dónde está la dificultad, parte por una secuencia breve de lectura y escritura académica.</p></div>'
+   +'<div class="starter-steps"><a href="#/estrategia/consigna-academica">1. Entender la consigna</a><a href="#/estrategia/estructura-texto-academico">2. Orientarte en una lectura</a><a href="#/estrategia/planificar-texto">3. Planificar</a><a href="#/estrategia/construir-parrafo">4. Construir párrafos</a><a href="#/estrategia/parafrasear-fuentes">5. Trabajar con fuentes</a><a href="#/estrategia/revisar-texto">6. Revisar</a></div></section>'
+   +'<section class="area-grid" aria-label="Áreas">'+AREA_ORDER.map(a=>{const x=AREA_CONFIG[a];return '<a class="area-card area-'+a+'" href="#/area/'+a+'"><span class="area-icon">'+areaIcon(a)+'</span><h2>'+x.title+'</h2><p>'+x.lead+'</p><span class="go">Explorar '+ico('arrow-r')+'</span></a>';}).join('')+'</section>'
+   +'<section class="about-tool"><div class="about-copy"><p class="eyebrow">Cómo está organizada</p><h2>No todas las estrategias están en el mismo nivel</h2><p>Cada área se divide en grupos. En lectura y escritura encontrarás primero apoyos básicos y luego estrategias para trabajar con textos, fuentes y géneros más complejos.</p></div>'
+   +'<div class="about-principles"><div class="about-principle"><b>Problemas concretos</b><span>Entra por lo que necesitas resolver ahora.</span></div><div class="about-principle"><b>Literacidades académicas</b><span>Las decisiones dependen de la consigna, el género, la asignatura y las fuentes.</span></div><div class="about-principle"><b>Material complementario</b><span>Cada estrategia tiene un Word para continuar trabajando fuera de la plataforma.</span></div></div></section>'
+   +'<div class="cat-footnote"><span>54 estrategias organizadas en cinco áreas.</span><span><strong>Diseño didáctico · Profesor Fabián Pulgar Umaña</strong></span></div></div>';
+  $('#catSearch').addEventListener('submit',e=>{e.preventDefault();const q=$('#catQ').value.trim();if(q) location.hash='#/buscar/'+encodeURIComponent(q);});
+}
+function renderArea(a){
+ const x=AREA_CONFIG[a]; document.title=x.title+' · Comunica Educación Parvularia';
+ let html='<section class="catalog-head area-'+a+'"><div class="headcopy"><a class="back" href="#/">'+ico('arrow-l')+' Inicio</a><p class="eyebrow" style="margin-top:18px">Área</p><h1>'+x.title+'</h1><p class="lead">'+x.lead+'</p></div><div class="catalog-search"><label class="sr" for="areaQ">Filtrar</label><input id="areaQ" type="search" placeholder="Buscar dentro de esta área…"></div></section><div id="areaGroups">';
+ x.groups.forEach(g=>{const ts=g.ids.map(id=>TOOLS[id]).filter(Boolean); html+='<section class="area-group" data-title="'+esc(g.title)+'"><div class="sec-h"><p class="eyebrow">'+ts.length+' estrategias</p><h2>'+g.title+'</h2><p class="sec-sub">'+g.desc+'</p></div><div class="catalog-grid">'+ts.map(t=>strategyCardArea(t,a)).join('')+'</div></section>';});
+ html+='</div>'; app.innerHTML=html;
+ const inp=$('#areaQ'); inp.addEventListener('input',()=>{const q=norm(inp.value); $$('.area-group',app).forEach(sec=>{let visible=0; $$('.strategy-card',sec).forEach(card=>{const ok=!q||norm(card.textContent).includes(q); card.style.display=ok?'':'none'; if(ok) visible++;}); sec.style.display=visible?'':'none';});});
+}
+function renderCatalogSearch(q0){
+ const q=(q0||'').trim(); const res=searchTools(q,Object.values(TOOLS));
+ document.title='Buscar '+q+' · Comunica Educación Parvularia';
+ app.innerHTML='<section class="catalog-head"><div class="headcopy"><a class="back" href="#/">'+ico('arrow-l')+' Inicio</a><p class="eyebrow" style="margin-top:18px">Resultados</p><h1>Buscar estrategias</h1><p class="lead">Resultados para «'+esc(q)+'».</p></div></section>'
+  +'<p class="excount">'+res.length+(res.length===1?' estrategia':' estrategias')+'</p><div class="catalog-grid">'+res.map(r=>strategyCardArea(r.t,(r.t.dims[0]==='lectura'?'lectura':r.t.dims[0]==='escritura'?'escritura':r.t.dims[0]==='oralidad'?'oralidad':'corporalidad'))).join('')+'</div>';
+}
+
+dEventListener('click',()=>downloadTemplateDocx(t));
   const wrk=$('.docx-work',app); if(wrk) wrk.addEventListener('click',()=>downloadWorkDocx(t));
   const db=$('#deeperBtn',app);if(db) db.addEventListener('click',()=>{const p=$('#deeperPanel',app);const opening=p.hasAttribute('hidden');p.toggleAttribute('hidden',!opening);db.setAttribute('aria-expanded',String(opening));$('.dtxt',db).textContent=opening?'Ocultar esta profundización':'Quiero ir más allá';});
 }
