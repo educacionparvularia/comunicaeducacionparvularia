@@ -5829,7 +5829,7 @@ const MATERIAL_FILES = {
   "organizar-analizar": "32_Organizar_y_analizar_informacion_registrada.docx",
   "comunicar-resultados": "33_Comunicar_resultados_de_una_investigacion.docx"
 };
-function materialHref(id){return MATERIAL_FILES[id] ? 'materiales/'+MATERIAL_FILES[id] : null;}
+function materialHref(id){return MATERIAL_FILES[id] ? ''+MATERIAL_FILES[id] : null;}
 
 function renderStrategy(id){
   const t=TOOLS[id],dim=t.dims[0];
